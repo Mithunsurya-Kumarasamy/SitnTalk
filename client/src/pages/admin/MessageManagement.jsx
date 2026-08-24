@@ -47,21 +47,21 @@ const MessageManagement = () => {
         <p className="text-xs text-cafe-caramel font-semibold uppercase mt-1">Admin Panel</p>
       </div>
       <nav className="p-4 space-y-2">
-        <Link to="/admin/dashboard" className="flex items-center space-x-3 p-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
+        <Link to="/admin/dashboard" className="flex items-center space-x-3 p-3 rounded-md text-gray-600 hover:bg-gray-100 transition-colors">
           <LayoutDashboard size={20} /> <span>Dashboard</span>
         </Link>
-        <Link to="/admin/menu" className="flex items-center space-x-3 p-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
+        <Link to="/admin/menu" className="flex items-center space-x-3 p-3 rounded-md text-gray-600 hover:bg-gray-100 transition-colors">
           <Coffee size={20} /> <span>Menu Management</span>
         </Link>
-        <Link to="/admin/reservations" className="flex items-center space-x-3 p-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
+        <Link to="/admin/reservations" className="flex items-center space-x-3 p-3 rounded-md text-gray-600 hover:bg-gray-100 transition-colors">
           <Calendar size={20} /> <span>Reservations</span>
         </Link>
-        <Link to="/admin/messages" className="flex items-center space-x-3 p-3 rounded-lg bg-cafe-charcoal text-cafe-cream">
+        <Link to="/admin/messages" className="flex items-center space-x-3 p-3 rounded-md bg-cafe-charcoal text-cafe-cream">
           <MessageSquare size={20} /> <span>Messages</span>
         </Link>
       </nav>
       <div className="absolute bottom-0 w-full p-4 border-t border-gray-100">
-        <button onClick={logout} className="flex items-center space-x-3 p-3 w-full rounded-lg text-red-500 hover:bg-red-50 transition-colors">
+        <button onClick={logout} className="flex items-center space-x-3 p-3 w-full rounded-md text-red-500 hover:bg-red-50 transition-colors">
           <LogOut size={20} /> <span>Logout</span>
         </button>
       </div>
@@ -79,7 +79,7 @@ const MessageManagement = () => {
         {loading ? <Loading /> : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {messages.map((msg) => (
-              <div key={msg._id} className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 relative">
+              <div key={msg._id} className="bg-white rounded-md shadow-sm border border-gray-100 p-6 relative">
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex items-center space-x-3">
                     <div className="w-10 h-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-lg">
@@ -104,13 +104,13 @@ const MessageManagement = () => {
                   </div>
                 </div>
 
-                <div className="bg-gray-50 p-4 rounded-lg text-gray-700 text-sm italic">
+                <div className="bg-gray-50 p-4 rounded-md text-gray-700 text-sm italic">
                   "{msg.message}"
                 </div>
               </div>
             ))}
             {messages.length === 0 && (
-              <div className="col-span-full bg-white rounded-xl shadow-sm border border-gray-100 p-12 text-center text-gray-500">
+              <div className="col-span-full bg-white rounded-md shadow-sm border border-gray-100 p-12 text-center text-gray-500">
                 No contact messages found.
               </div>
             )}

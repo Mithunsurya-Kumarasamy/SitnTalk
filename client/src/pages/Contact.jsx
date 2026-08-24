@@ -92,7 +92,7 @@ const Contact = () => {
           </div>
 
           {/* Contact Form */}
-          <div className="bg-white p-8 md:p-10 rounded-2xl shadow-lg">
+          <div className="bg-white p-8 md:p-10 rounded-md shadow-lg">
             <h3 className="font-serif text-2xl font-bold text-cafe-charcoal mb-6">Send us a message</h3>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
@@ -103,7 +103,7 @@ const Contact = () => {
                   required
                   value={formData.name}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel"
+                  className="w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel"
                   placeholder="Your Name"
                 />
               </div>
@@ -116,7 +116,7 @@ const Contact = () => {
                   required
                   value={formData.email}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel"
+                  className="w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel"
                   placeholder="your@email.com"
                 />
               </div>
@@ -129,7 +129,7 @@ const Contact = () => {
                   required
                   value={formData.phone}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel"
+                  className="w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel"
                   placeholder="Your Phone Number"
                 />
               </div>
@@ -142,7 +142,7 @@ const Contact = () => {
                   rows="4"
                   value={formData.message}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel resize-none"
+                  className="w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel resize-none"
                   placeholder="How can we help you?"
                 ></textarea>
               </div>

@@ -4,9 +4,9 @@ import SectionHeading from '../components/SectionHeading';
 
 const About = () => {
   const images = {
-    hero: 'https://images.unsplash.com/photo-1559925393-8be0ec4767c8?q=80&w=2071&auto=format&fit=crop',
-    story: 'https://images.unsplash.com/photo-1445116572660-236099ec97a0?q=80&w=2071&auto=format&fit=crop',
-    space: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2047&auto=format&fit=crop'
+    hero: '/images/photo-1559925393-8be0ec4767c8.jpg',
+    story: '/images/photo-1445116572660-236099ec97a0.jpg',
+    space: '/images/photo-1554118811-1e0d58224f24.jpg'
   };
 
   return (
@@ -54,7 +54,7 @@ const About = () => {
             transition={{ duration: 0.8 }}
             className="flex-1"
           >
-            <img src={images.story} alt="Barista making coffee" className="w-full h-auto rounded-2xl shadow-xl" />
+            <img src={images.story} alt="Barista making coffee" className="w-full h-auto rounded-md shadow-xl" />
           </motion.div>
         </div>
       </section>
@@ -102,7 +102,7 @@ const About = () => {
             transition={{ duration: 0.8 }}
             className="flex-1"
           >
-            <img src={images.space} alt="Cafe seating area" className="w-full h-auto rounded-2xl shadow-xl" />
+            <img src={images.space} alt="Cafe seating area" className="w-full h-auto rounded-md shadow-xl" />
           </motion.div>
         </div>
       </section>

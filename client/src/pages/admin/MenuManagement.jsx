@@ -59,21 +59,21 @@ const MenuManagement = () => {
         <p className="text-xs text-cafe-caramel font-semibold uppercase mt-1">Admin Panel</p>
       </div>
       <nav className="p-4 space-y-2">
-        <Link to="/admin/dashboard" className="flex items-center space-x-3 p-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
+        <Link to="/admin/dashboard" className="flex items-center space-x-3 p-3 rounded-md text-gray-600 hover:bg-gray-100 transition-colors">
           <LayoutDashboard size={20} /> <span>Dashboard</span>
         </Link>
-        <Link to="/admin/menu" className="flex items-center space-x-3 p-3 rounded-lg bg-cafe-charcoal text-cafe-cream">
+        <Link to="/admin/menu" className="flex items-center space-x-3 p-3 rounded-md bg-cafe-charcoal text-cafe-cream">
           <Coffee size={20} /> <span>Menu Management</span>
         </Link>
-        <Link to="/admin/reservations" className="flex items-center space-x-3 p-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
+        <Link to="/admin/reservations" className="flex items-center space-x-3 p-3 rounded-md text-gray-600 hover:bg-gray-100 transition-colors">
           <Calendar size={20} /> <span>Reservations</span>
         </Link>
-        <Link to="/admin/messages" className="flex items-center space-x-3 p-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
+        <Link to="/admin/messages" className="flex items-center space-x-3 p-3 rounded-md text-gray-600 hover:bg-gray-100 transition-colors">
           <MessageSquare size={20} /> <span>Messages</span>
         </Link>
       </nav>
       <div className="absolute bottom-0 w-full p-4 border-t border-gray-100">
-        <button onClick={logout} className="flex items-center space-x-3 p-3 w-full rounded-lg text-red-500 hover:bg-red-50 transition-colors">
+        <button onClick={logout} className="flex items-center space-x-3 p-3 w-full rounded-md text-red-500 hover:bg-red-50 transition-colors">
           <LogOut size={20} /> <span>Logout</span>
         </button>
       </div>
@@ -92,7 +92,7 @@ const MenuManagement = () => {
         </div>
 
         {loading ? <Loading /> : (
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded-md shadow-sm border border-gray-100 overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
@@ -111,9 +111,9 @@ const MenuManagement = () => {
                     <tr key={item._id} className="hover:bg-gray-50 transition-colors">
                       <td className="p-4">
                         {item.image ? (
-                          <img src={item.image} alt={item.name} className="w-12 h-12 rounded-lg object-cover" />
+                          <img src={item.image} alt={item.name} className="w-12 h-12 rounded-md object-cover" />
                         ) : (
-                          <div className="w-12 h-12 rounded-lg bg-gray-100 flex items-center justify-center text-gray-400">
+                          <div className="w-12 h-12 rounded-md bg-gray-100 flex items-center justify-center text-gray-400">
                             <Coffee size={20} />
                           </div>
                         )}
@@ -132,10 +132,10 @@ const MenuManagement = () => {
                         </button>
                       </td>
                       <td className="p-4 flex items-center justify-end gap-2">
-                        <button className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
+                        <button className="p-2 text-blue-600 hover:bg-blue-50 rounded-md transition-colors">
                           <Edit size={18} />
                         </button>
-                        <button onClick={() => handleDelete(item._id)} className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors">
+                        <button onClick={() => handleDelete(item._id)} className="p-2 text-red-600 hover:bg-red-50 rounded-md transition-colors">
                           <Trash2 size={18} />
                         </button>
                       </td>

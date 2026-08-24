@@ -32,7 +32,7 @@ export const ToastProvider = ({ children }) => {
               initial={{ opacity: 0, y: 50, scale: 0.9 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
-              className="bg-white shadow-lg rounded-lg pointer-events-auto flex items-center p-4 min-w-[300px] border-l-4"
+              className="bg-white shadow-lg rounded-md pointer-events-auto flex items-center p-4 min-w-[300px] border-l-4"
               style={{
                 borderLeftColor: 
                   toast.type === 'success' ? '#22c55e' : 
