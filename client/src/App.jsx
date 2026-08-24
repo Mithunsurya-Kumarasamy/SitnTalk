@@ -1,0 +1,62 @@
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import { ToastProvider } from './context/ToastContext';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+
+import Home from './pages/Home';
+import Menu from './pages/Menu';
+import About from './pages/About';
+import Gallery from './pages/Gallery';
+import Reservation from './pages/Reservation';
+import Contact from './pages/Contact';
+import NotFound from './pages/NotFound';
+import ProtectedRoute from './components/ProtectedRoute';
+import AdminLogin from './pages/admin/AdminLogin';
+import Dashboard from './pages/admin/Dashboard';
+import MenuManagement from './pages/admin/MenuManagement';
+import ReservationManagement from './pages/admin/ReservationManagement';
+import MessageManagement from './pages/admin/MessageManagement';
+
+const App = () => {
+  return (
+    <Router>
+      <AuthProvider>
+        <ToastProvider>
+          <div className="flex flex-col min-h-screen bg-cafe-cream">
+            <Navbar />
+            <main className="flex-grow">
+              <Routes>
+                {/* Public Routes */}
+                <Route path="/" element={<Home />} />
+                <Route path="/menu" element={<Menu />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/gallery" element={<Gallery />} />
+                <Route path="/reservation" element={<Reservation />} />
+                <Route path="/contact" element={<Contact />} />
+                
+                {/* Admin Routes */}
+                <Route path="/admin/login" element={<AdminLogin />} />
+                
+                {/* Protected Admin Routes */}
+                <Route element={<ProtectedRoute />}>
+                  <Route path="/admin/dashboard" element={<Dashboard />} />
+                  <Route path="/admin/menu" element={<MenuManagement />} />
+                  <Route path="/admin/reservations" element={<ReservationManagement />} />
+                  <Route path="/admin/messages" element={<MessageManagement />} />
+                </Route>
+                
+                {/* 404 */}
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </main>
+            <Footer />
+          </div>
+        </ToastProvider>
+      </AuthProvider>
+    </Router>
+  );
+};
+
+export default App;
