@@ -57,21 +57,21 @@ const ReservationManagement = () => {
         <p className="text-xs text-cafe-caramel font-semibold uppercase mt-1">Admin Panel</p>
       </div>
       <nav className="p-4 space-y-2">
-        <Link to="/admin/dashboard" className="flex items-center space-x-3 p-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
+        <Link to="/admin/dashboard" className="flex items-center space-x-3 p-3 rounded-md text-gray-600 hover:bg-gray-100 transition-colors">
           <LayoutDashboard size={20} /> <span>Dashboard</span>
         </Link>
-        <Link to="/admin/menu" className="flex items-center space-x-3 p-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
+        <Link to="/admin/menu" className="flex items-center space-x-3 p-3 rounded-md text-gray-600 hover:bg-gray-100 transition-colors">
           <Coffee size={20} /> <span>Menu Management</span>
         </Link>
-        <Link to="/admin/reservations" className="flex items-center space-x-3 p-3 rounded-lg bg-cafe-charcoal text-cafe-cream">
+        <Link to="/admin/reservations" className="flex items-center space-x-3 p-3 rounded-md bg-cafe-charcoal text-cafe-cream">
           <Calendar size={20} /> <span>Reservations</span>
         </Link>
-        <Link to="/admin/messages" className="flex items-center space-x-3 p-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
+        <Link to="/admin/messages" className="flex items-center space-x-3 p-3 rounded-md text-gray-600 hover:bg-gray-100 transition-colors">
           <MessageSquare size={20} /> <span>Messages</span>
         </Link>
       </nav>
       <div className="absolute bottom-0 w-full p-4 border-t border-gray-100">
-        <button onClick={logout} className="flex items-center space-x-3 p-3 w-full rounded-lg text-red-500 hover:bg-red-50 transition-colors">
+        <button onClick={logout} className="flex items-center space-x-3 p-3 w-full rounded-md text-red-500 hover:bg-red-50 transition-colors">
           <LogOut size={20} /> <span>Logout</span>
         </button>
       </div>
@@ -80,10 +80,10 @@ const ReservationManagement = () => {
 
   const getStatusBadge = (status) => {
     switch (status) {
-      case 'pending': return <span className="px-2 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs font-medium">Pending</span>;
-      case 'confirmed': return <span className="px-2 py-1 bg-green-100 text-green-800 rounded-full text-xs font-medium">Confirmed</span>;
-      case 'cancelled': return <span className="px-2 py-1 bg-red-100 text-red-800 rounded-full text-xs font-medium">Cancelled</span>;
-      case 'completed': return <span className="px-2 py-1 bg-gray-100 text-gray-800 rounded-full text-xs font-medium">Completed</span>;
+      case 'pending': return <span className="px-2 py-1 bg-yellow-100 text-yellow-800 rounded-md text-xs font-medium">Pending</span>;
+      case 'confirmed': return <span className="px-2 py-1 bg-green-100 text-green-800 rounded-md text-xs font-medium">Confirmed</span>;
+      case 'cancelled': return <span className="px-2 py-1 bg-red-100 text-red-800 rounded-md text-xs font-medium">Cancelled</span>;
+      case 'completed': return <span className="px-2 py-1 bg-gray-100 text-gray-800 rounded-md text-xs font-medium">Completed</span>;
       default: return null;
     }
   };
@@ -97,7 +97,7 @@ const ReservationManagement = () => {
         </div>
 
         {loading ? <Loading /> : (
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded-md shadow-sm border border-gray-100 overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>

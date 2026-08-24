@@ -54,7 +54,7 @@ const Reservation = () => {
         <motion.div 
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="max-w-2xl w-full bg-white p-10 md:p-16 rounded-2xl shadow-xl text-center"
+          className="max-w-2xl w-full bg-white p-10 md:p-16 rounded-md shadow-xl text-center"
         >
           <div className="w-20 h-20 bg-green-100 text-green-500 rounded-full flex items-center justify-center mx-auto mb-8">
             <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -84,7 +84,7 @@ const Reservation = () => {
           Good conversations deserve a good table. Fill out the form below to request a reservation.
         </p>
 
-        <div className="max-w-3xl mx-auto bg-white p-8 md:p-12 rounded-2xl shadow-lg">
+        <div className="max-w-3xl mx-auto bg-white p-8 md:p-12 rounded-md shadow-lg">
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Name */}
@@ -96,7 +96,7 @@ const Reservation = () => {
                   required
                   value={formData.name}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel"
+                  className="w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel"
                   placeholder="John Doe"
                 />
               </div>
@@ -110,7 +110,7 @@ const Reservation = () => {
                   required
                   value={formData.phone}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel"
+                  className="w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel"
                   placeholder="+91 98765 43210"
                 />
               </div>
@@ -124,7 +124,7 @@ const Reservation = () => {
                   required
                   value={formData.email}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel"
+                  className="w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel"
                   placeholder="john@example.com"
                 />
               </div>
@@ -138,7 +138,7 @@ const Reservation = () => {
                   required
                   value={formData.date}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel"
+                  className="w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel"
                 />
               </div>
 
@@ -151,7 +151,7 @@ const Reservation = () => {
                   required
                   value={formData.time}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel"
+                  className="w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel"
                 />
               </div>
 
@@ -165,7 +165,7 @@ const Reservation = () => {
                   required
                   value={formData.guests}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel"
+                  className="w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel"
                 />
               </div>
 
@@ -177,7 +177,7 @@ const Reservation = () => {
                   rows="4"
                   value={formData.specialRequest}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel resize-none"
+                  className="w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel resize-none"
                   placeholder="Any allergies, seating preferences, or occasion?"
                 ></textarea>
               </div>

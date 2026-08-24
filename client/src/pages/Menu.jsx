@@ -49,7 +49,7 @@ const Menu = () => {
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+                className={`px-6 py-2 rounded-md text-sm font-medium transition-all duration-300 ${
                   activeCategory === cat
                     ? 'bg-cafe-charcoal text-cafe-cream shadow-md'
                     : 'bg-white text-cafe-charcoal border border-gray-200 hover:border-cafe-charcoal'
@@ -66,7 +66,7 @@ const Menu = () => {
               placeholder="Search menu..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full px-4 py-2 rounded-full border border-gray-300 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel bg-white"
+              className="w-full px-4 py-2 rounded-md border border-gray-300 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel bg-white"
             />
           </div>
         </div>
@@ -90,14 +90,14 @@ const Menu = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: index * 0.05 }}
-                className={`bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col ${!item.available ? 'opacity-60' : ''}`}
+                className={`bg-white rounded-md overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col ${!item.available ? 'opacity-60' : ''}`}
               >
                 {item.image && (
                   <div className="aspect-video overflow-hidden relative">
                     <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
                     {!item.available && (
                       <div className="absolute inset-0 bg-white/50 backdrop-blur-[2px] flex items-center justify-center">
-                        <span className="bg-gray-800 text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Currently Unavailable</span>
+                        <span className="bg-gray-800 text-white px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider">Currently Unavailable</span>
                       </div>
                     )}
                     {item.featured && item.available && (

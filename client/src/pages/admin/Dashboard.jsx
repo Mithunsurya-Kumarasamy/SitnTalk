@@ -47,16 +47,16 @@ const Dashboard = () => {
         <p className="text-xs text-cafe-caramel font-semibold uppercase mt-1">Admin Panel</p>
       </div>
       <nav className="p-4 space-y-2">
-        <Link to="/admin/dashboard" className="flex items-center space-x-3 p-3 rounded-lg bg-cafe-charcoal text-cafe-cream">
+        <Link to="/admin/dashboard" className="flex items-center space-x-3 p-3 rounded-md bg-cafe-charcoal text-cafe-cream">
           <LayoutDashboard size={20} /> <span>Dashboard</span>
         </Link>
-        <Link to="/admin/menu" className="flex items-center space-x-3 p-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
+        <Link to="/admin/menu" className="flex items-center space-x-3 p-3 rounded-md text-gray-600 hover:bg-gray-100 transition-colors">
           <Coffee size={20} /> <span>Menu Management</span>
         </Link>
-        <Link to="/admin/reservations" className="flex items-center space-x-3 p-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
+        <Link to="/admin/reservations" className="flex items-center space-x-3 p-3 rounded-md text-gray-600 hover:bg-gray-100 transition-colors">
           <Calendar size={20} /> <span>Reservations</span>
         </Link>
-        <Link to="/admin/messages" className="flex items-center space-x-3 p-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
+        <Link to="/admin/messages" className="flex items-center space-x-3 p-3 rounded-md text-gray-600 hover:bg-gray-100 transition-colors">
           <MessageSquare size={20} /> <span>Messages</span>
         </Link>
       </nav>
@@ -67,7 +67,7 @@ const Dashboard = () => {
           </div>
           <span>{user?.name || 'Admin'}</span>
         </div>
-        <button onClick={logout} className="flex items-center space-x-3 p-3 w-full rounded-lg text-red-500 hover:bg-red-50 transition-colors">
+        <button onClick={logout} className="flex items-center space-x-3 p-3 w-full rounded-md text-red-500 hover:bg-red-50 transition-colors">
           <LogOut size={20} /> <span>Logout</span>
         </button>
       </div>
@@ -89,34 +89,34 @@ const Dashboard = () => {
         {loading ? <Loading /> : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {/* Stat Cards */}
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-white p-6 rounded-md shadow-sm border border-gray-100">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-gray-500 font-medium">Total Menu Items</h3>
-                <div className="p-2 bg-blue-50 text-blue-600 rounded-lg"><Coffee size={24} /></div>
+                <div className="p-2 bg-blue-50 text-blue-600 rounded-md"><Coffee size={24} /></div>
               </div>
               <p className="text-3xl font-bold text-gray-900">{stats.menuItems}</p>
             </motion.div>
 
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="bg-white p-6 rounded-md shadow-sm border border-gray-100">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-gray-500 font-medium">Total Reservations</h3>
-                <div className="p-2 bg-purple-50 text-purple-600 rounded-lg"><Calendar size={24} /></div>
+                <div className="p-2 bg-purple-50 text-purple-600 rounded-md"><Calendar size={24} /></div>
               </div>
               <p className="text-3xl font-bold text-gray-900">{stats.reservations}</p>
             </motion.div>
 
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="bg-white p-6 rounded-md shadow-sm border border-gray-100">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-gray-500 font-medium">Pending Bookings</h3>
-                <div className="p-2 bg-orange-50 text-orange-600 rounded-lg"><Calendar size={24} /></div>
+                <div className="p-2 bg-orange-50 text-orange-600 rounded-md"><Calendar size={24} /></div>
               </div>
               <p className="text-3xl font-bold text-gray-900">{stats.pendingReservations}</p>
             </motion.div>
 
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="bg-white p-6 rounded-md shadow-sm border border-gray-100">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-gray-500 font-medium">Contact Messages</h3>
-                <div className="p-2 bg-green-50 text-green-600 rounded-lg"><MessageSquare size={24} /></div>
+                <div className="p-2 bg-green-50 text-green-600 rounded-md"><MessageSquare size={24} /></div>
               </div>
               <p className="text-3xl font-bold text-gray-900">{stats.messages}</p>
             </motion.div>

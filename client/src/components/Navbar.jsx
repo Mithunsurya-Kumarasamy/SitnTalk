@@ -33,10 +33,8 @@ const Navbar = () => {
   return (
     <>
       <header
-        className={`fixed w-full top-0 z-40 transition-all duration-300 ${
-          isScrolled 
-            ? 'bg-cafe-cream/90 backdrop-blur-md py-3 shadow-sm' 
-            : 'bg-transparent py-5'
+        className={`fixed w-full top-0 z-50 transition-all duration-300 bg-cafe-cream/60 backdrop-blur-lg shadow-sm border-b border-white/20 ${
+          isScrolled ? 'py-3' : 'py-5'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">

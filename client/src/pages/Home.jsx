@@ -8,18 +8,18 @@ import { Link } from 'react-router-dom';
 const Home = () => {
   // Image config as requested
   const images = {
-    hero: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2047&auto=format&fit=crop',
-    about: 'https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?q=80&w=2070&auto=format&fit=crop',
+    hero: '/images/photo-1554118811-1e0d58224f24.jpg',
+    about: '/images/photo-1600093463592-8e36ae95ef56.jpg',
     featured: [
-      'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=2000&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1485808191679-5f86510681a2?q=80&w=2000&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=2000&auto=format&fit=crop'
+      '/images/photo-1497935586351-b67a49e012bf.jpg',
+      '/images/photo-1485808191679-5f86510681a2.jpg',
+      '/images/photo-1514432324607-a09d9b4aefdd.jpg'
     ],
     galleryPreview: [
-      'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=500&q=80',
-      'https://images.unsplash.com/photo-1507133750073-6330058e1781?w=500&q=80',
-      'https://images.unsplash.com/photo-1525648199074-cee30ba79a4a?w=500&q=80',
-      'https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=500&q=80',
+      '/images/photo-1497935586351-b67a49e012bf.jpg',
+      '/images/photo-1485808191679-5f86510681a2.jpg',
+      '/images/photo-1525648199074-cee30ba79a4a.jpg',
+      '/images/photo-1445116572660-236099ec97a0.jpg',
     ]
   };
 
@@ -113,11 +113,11 @@ const Home = () => {
             transition={{ duration: 0.8 }}
             className="flex-1 relative"
           >
-            <div className="aspect-[4/5] overflow-hidden rounded-2xl shadow-xl">
+            <div className="aspect-[4/5] overflow-hidden rounded-md shadow-xl">
               <img src={images.about} alt="People talking in cafe" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
             </div>
-            <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-cafe-beige -z-10 rounded-2xl"></div>
-            <div className="absolute -top-6 -right-6 w-32 h-32 border-2 border-cafe-caramel -z-10 rounded-2xl"></div>
+            <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-cafe-beige -z-10 rounded-md"></div>
+            <div className="absolute -top-6 -right-6 w-32 h-32 border-2 border-cafe-caramel -z-10 rounded-md"></div>
           </motion.div>
         </div>
       </section>
@@ -135,11 +135,11 @@ const Home = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="group cursor-pointer rounded-xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300"
+                className="group cursor-pointer rounded-md overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300"
               >
                 <div className="aspect-[4/3] overflow-hidden relative">
                   <img src={images.featured[index]} alt="Featured coffee" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-                  <div className="absolute top-4 right-4 bg-cafe-caramel text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-md">
+                  <div className="absolute top-4 right-4 bg-cafe-caramel text-white text-xs font-bold px-3 py-1 rounded-md uppercase tracking-wider shadow-md">
                     Favourite
                   </div>
                 </div>
@@ -174,7 +174,7 @@ const Home = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="text-center p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors duration-300"
+                className="text-center p-6 rounded-md bg-white/5 border border-white/10 hover:bg-white/10 transition-colors duration-300"
               >
                 <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-cafe-caramel/20 text-cafe-caramel mb-6">
                   {exp.icon}
@@ -199,7 +199,7 @@ const Home = () => {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className={`rounded-xl overflow-hidden aspect-square ${idx === 0 || idx === 3 ? 'md:col-span-2 md:aspect-[2/1]' : ''}`}
+              className={`rounded-md overflow-hidden aspect-square ${idx === 0 || idx === 3 ? 'md:col-span-2 md:aspect-[2/1]' : ''}`}
             >
               <img src={src} alt={`Gallery ${idx}`} className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 cursor-pointer" />
             </motion.div>
