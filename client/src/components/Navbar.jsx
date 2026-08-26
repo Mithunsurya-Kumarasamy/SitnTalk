@@ -69,7 +69,7 @@ const Navbar = () => {
   // Dynamic text color based on route and scroll
   const navTextColor = (isDarkTopPage && !isScrolled) ? 'text-cafe-cream' : 'text-cafe-charcoal';
   const logoColor = (isDarkTopPage && !isScrolled) ? 'text-cafe-cream' : 'text-cafe-charcoal';
-  const bgStyle = isScrolled ? 'bg-cafe-cream/90 backdrop-blur-md shadow-sm border-b border-gray-200' : 'bg-transparent border-b border-transparent';
+  const bgStyle = isScrolled ? 'bg-cafe-cream shadow-sm border-b border-gray-200' : 'bg-transparent border-b border-transparent';
 
   return (
     <>

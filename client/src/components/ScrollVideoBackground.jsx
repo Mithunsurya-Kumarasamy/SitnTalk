@@ -7,9 +7,26 @@ const ScrollVideoBackground = ({ videoSrc, overlayColor = 'rgba(28, 25, 23, 0.6)
 
   const [videoUrl, setVideoUrl] = useState('');
   const [isLoaded, setIsLoaded] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   // Preload video into memory (RAM) as a Blob so scrubbing is lightning fast without network/disk lag
+  // Skip on mobile to save RAM and battery
   useEffect(() => {
+    if (isMobile) {
+      setVideoUrl(videoSrc);
+      setIsLoaded(true);
+      return;
+    }
+
     fetch(videoSrc)
       .then(response => response.blob())
       .then(blob => {
@@ -17,12 +34,16 @@ const ScrollVideoBackground = ({ videoSrc, overlayColor = 'rgba(28, 25, 23, 0.6)
         setVideoUrl(url);
         setIsLoaded(true);
       })
-      .catch(err => console.error("Error preloading video:", err));
+      .catch(err => {
+        console.error("Error preloading video:", err);
+        setVideoUrl(videoSrc);
+        setIsLoaded(true);
+      });
       
     return () => {
-      if (videoUrl) URL.revokeObjectURL(videoUrl);
+      if (videoUrl && videoUrl !== videoSrc) URL.revokeObjectURL(videoUrl);
     };
-  }, [videoSrc]);
+  }, [videoSrc, isMobile]);
 
   useEffect(() => {
     if (!isLoaded) return;
@@ -51,25 +72,33 @@ const ScrollVideoBackground = ({ videoSrc, overlayColor = 'rgba(28, 25, 23, 0.6)
         }
 
         const scrollPosition = window.scrollY;
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         
-        let scrollFraction = 0;
-        if (maxScroll > 0) {
-          scrollFraction = scrollPosition / maxScroll;
-        }
-        
-        // Clamp between 0 and 1
-        scrollFraction = Math.max(0, Math.min(1, scrollFraction));
-        
-        const targetTime = duration * scrollFraction;
-        
-        // Linear interpolation for smooth playback (slower lerp = smoother glide)
-        currentVideoTime += (targetTime - currentVideoTime) * 0.05;
-        
-        // Avoid excessive updates and errors (0.03 is roughly 1 frame at 30fps)
-        if (video.readyState >= 2) { 
-          if (Math.abs(video.currentTime - currentVideoTime) > 0.03) {
-            video.currentTime = currentVideoTime;
+        if (isMobile) {
+          // On mobile, just play/pause based on scroll position (no scrubbing)
+          // Pause at the very top or very bottom, play anywhere in between
+          if (scrollPosition <= 5 || scrollPosition >= maxScroll - 5) {
+            if (!video.paused) video.pause();
+          } else {
+            if (video.paused) {
+              const playPromise = video.play();
+              if (playPromise !== undefined) {
+                playPromise.catch(error => console.log("Auto-play prevented", error));
+              }
+            }
+          }
+        } else {
+          // On desktop, do the smooth scroll-scrubbing
+          let scrollFraction = scrollPosition / maxScroll;
+          scrollFraction = Math.max(0, Math.min(1, scrollFraction));
+          const targetTime = duration * scrollFraction;
+          
+          currentVideoTime += (targetTime - currentVideoTime) * 0.05;
+          
+          if (video.readyState >= 2) { 
+            if (Math.abs(video.currentTime - currentVideoTime) > 0.03) {
+              video.currentTime = currentVideoTime;
+            }
           }
         }
 
@@ -83,7 +112,7 @@ const ScrollVideoBackground = ({ videoSrc, overlayColor = 'rgba(28, 25, 23, 0.6)
       video.removeEventListener('loadedmetadata', handleLoadedMetadata);
       cancelAnimationFrame(frameId);
     };
-  }, [duration, isLoaded]);
+  }, [duration, isLoaded, isMobile]);
 
   return (
     <div className="fixed inset-0 w-full h-full z-0 overflow-hidden bg-cafe-charcoal flex items-center justify-center" ref={containerRef}>
@@ -102,6 +131,7 @@ const ScrollVideoBackground = ({ videoSrc, overlayColor = 'rgba(28, 25, 23, 0.6)
         style={{ transform: 'translateZ(0)', willChange: 'transform' }}
         muted
         playsInline
+        loop={isMobile}
         preload="auto"
       />
       {/* Cinematic overlay */}

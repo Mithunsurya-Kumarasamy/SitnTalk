@@ -4,7 +4,7 @@ import { Globe, MessageSquare, MapPin } from "lucide-react";
 
 const Footer = () => {
   return (
-    <footer className="relative bg-cafe-charcoal/80 backdrop-blur-md text-cafe-cream pt-24 pb-12 px-4 sm:px-6 lg:px-8 border-t border-white/10 z-10">
+    <footer className="relative bg-cafe-charcoal text-cafe-cream pt-24 pb-12 px-4 sm:px-6 lg:px-8 border-t border-white/10 z-10">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
         {/* Brand */}
         <div className="col-span-1 md:col-span-5 flex flex-col justify-center">

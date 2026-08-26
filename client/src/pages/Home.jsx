@@ -44,16 +44,16 @@ const Home = () => {
           transition={{ duration: 1 }}
           className="max-w-4xl mx-auto"
         >
-          <h1 className="text-5xl md:text-7xl lg:text-9xl font-serif font-bold text-cafe-cream mb-4 tracking-tight drop-shadow-xl">
+          <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-9xl font-serif font-bold text-cafe-cream mb-4 tracking-tight drop-shadow-xl">
             SITNTALK
           </h1>
-          <h2 className="text-xl md:text-3xl text-cafe-caramel font-light tracking-widest uppercase mb-6">
+          <h2 className="text-lg sm:text-xl md:text-3xl text-cafe-caramel font-light tracking-widest uppercase mb-6">
             Premium Café
           </h2>
-          <p className="text-2xl md:text-4xl text-white font-serif italic mb-8">
+          <p className="text-xl sm:text-2xl md:text-4xl text-white font-serif italic mb-8">
             "Where conversations begin."
           </p>
-          <p className="text-lg md:text-xl text-cafe-cream/80 mb-12 font-light tracking-wide">
+          <p className="text-base sm:text-lg md:text-xl text-cafe-cream/80 mb-12 font-light tracking-wide">
             Coffee, conversations and moments worth staying for.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-6">
