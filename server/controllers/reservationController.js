@@ -2,8 +2,38 @@ const Reservation = require('../models/Reservation');
 
 const createReservation = async (req, res, next) => {
   try {
-    const reservation = await Reservation.create(req.body);
+    const bookingId = `ST-${new Date().getFullYear()}-${Math.floor(10000 + Math.random() * 90000)}`;
+    const referenceNumber = `SIT-${Math.floor(10000 + Math.random() * 90000)}`;
+    
+    const reservationData = {
+      ...req.body,
+      bookingId,
+      referenceNumber
+    };
+
+    const reservation = await Reservation.create(reservationData);
     res.status(201).json({ success: true, data: reservation });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const processPayment = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    // Simulate payment processing time
+    setTimeout(async () => {
+      const reservation = await Reservation.findByIdAndUpdate(
+        id,
+        { paymentStatus: 'paid' },
+        { new: true }
+      );
+      if (reservation) {
+        res.json({ success: true, data: reservation });
+      } else {
+        res.status(404).json({ success: false, message: 'Reservation not found' });
+      }
+    }, 1500); // 1.5 second demo delay
   } catch (error) {
     next(error);
   }
@@ -64,4 +94,4 @@ const deleteReservation = async (req, res, next) => {
   }
 };
 
-module.exports = { createReservation, getReservations, getReservationById, updateReservationStatus, deleteReservation };
+module.exports = { createReservation, getReservations, getReservationById, updateReservationStatus, deleteReservation, processPayment };

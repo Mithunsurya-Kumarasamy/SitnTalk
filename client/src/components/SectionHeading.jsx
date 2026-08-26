@@ -8,7 +8,7 @@ const SectionHeading = ({ title, subtitle, className = '' }) => {
           {subtitle}
         </p>
       )}
-      <h2 className="text-4xl md:text-5xl font-serif text-cafe-charcoal font-bold">
+      <h2 className="text-4xl md:text-5xl font-serif font-bold">
         {title}
       </h2>
     </div>
