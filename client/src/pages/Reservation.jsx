@@ -190,7 +190,7 @@ const Reservation = () => {
                   required
                   value={formData.name}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-none border border-white/20 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel transition-colors bg-white/10 focus:bg-white/20 text-white placeholder:text-white/50"
+                  className="w-full min-h-[48px] px-4 py-3 rounded-none border border-white/20 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel transition-colors bg-white/10 focus:bg-white/20 text-white placeholder:text-white/50"
                   placeholder="John Doe"
                 />
               </div>
@@ -203,7 +203,7 @@ const Reservation = () => {
                   required
                   value={formData.phone}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-none border border-white/20 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel transition-colors bg-white/10 focus:bg-white/20 text-white placeholder:text-white/50"
+                  className="w-full min-h-[48px] px-4 py-3 rounded-none border border-white/20 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel transition-colors bg-white/10 focus:bg-white/20 text-white placeholder:text-white/50"
                   placeholder="+91 98765 43210"
                 />
               </div>
@@ -216,7 +216,7 @@ const Reservation = () => {
                   required
                   value={formData.email}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-none border border-white/20 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel transition-colors bg-white/10 focus:bg-white/20 text-white placeholder:text-white/50"
+                  className="w-full min-h-[48px] px-4 py-3 rounded-none border border-white/20 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel transition-colors bg-white/10 focus:bg-white/20 text-white placeholder:text-white/50"
                   placeholder="john@example.com"
                 />
               </div>
@@ -229,7 +229,7 @@ const Reservation = () => {
                   required
                   value={formData.date}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-none border border-white/20 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel transition-colors bg-white/10 focus:bg-white/20 text-white placeholder:text-white/50 [color-scheme:dark]"
+                  className="w-full min-h-[48px] px-4 py-3 rounded-none border border-white/20 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel transition-colors bg-white/10 focus:bg-white/20 text-white placeholder:text-white/50 [color-scheme:dark]"
                 />
               </div>
 
@@ -241,7 +241,7 @@ const Reservation = () => {
                   required
                   value={formData.time}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-none border border-white/20 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel transition-colors bg-white/10 focus:bg-white/20 text-white placeholder:text-white/50 [color-scheme:dark]"
+                  className="w-full min-h-[48px] px-4 py-3 rounded-none border border-white/20 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel transition-colors bg-white/10 focus:bg-white/20 text-white placeholder:text-white/50 [color-scheme:dark]"
                 />
               </div>
 
@@ -254,7 +254,7 @@ const Reservation = () => {
                   required
                   value={formData.guests}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-none border border-white/20 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel transition-colors bg-white/10 focus:bg-white/20 text-white placeholder:text-white/50"
+                  className="w-full min-h-[48px] px-4 py-3 rounded-none border border-white/20 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel transition-colors bg-white/10 focus:bg-white/20 text-white placeholder:text-white/50"
                 />
               </div>
 
@@ -265,7 +265,7 @@ const Reservation = () => {
                   rows="4"
                   value={formData.specialRequest}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-none border border-white/20 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel transition-colors bg-white/10 focus:bg-white/20 text-white placeholder:text-white/50 resize-none"
+                  className="w-full min-h-[48px] px-4 py-3 rounded-none border border-white/20 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel transition-colors bg-white/10 focus:bg-white/20 text-white placeholder:text-white/50 resize-none"
                   placeholder="Any allergies, seating preferences, or occasion?"
                 ></textarea>
               </div>

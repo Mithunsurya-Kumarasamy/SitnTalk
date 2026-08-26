@@ -40,7 +40,7 @@ const Gallery = () => {
   };
 
   return (
-    <div id="gallery" className="w-full pt-32 pb-20 px-4 sm:px-6 lg:px-8 border-t border-white/10">
+    <div id="gallery" className="w-full py-12 px-4 sm:px-6 lg:px-8 border-t border-white/10">
       <div className="max-w-7xl mx-auto">
         <SectionHeading title="Visual Story" subtitle="A little look inside" className="mt-10 text-cafe-cream" />
 

@@ -36,7 +36,7 @@ const Contact = () => {
   };
 
   return (
-    <div id="contact" className="w-full pt-32 pb-20 px-4 sm:px-6 lg:px-8 border-t border-white/10">
+    <div id="contact" className="w-full py-12 px-4 sm:px-6 lg:px-8 border-t border-white/10">
       <div className="max-w-7xl mx-auto">
         <SectionHeading title="Let's Talk." subtitle="Contact Us" className="mt-10 text-cafe-cream" />
 

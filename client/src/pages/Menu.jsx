@@ -142,34 +142,37 @@ const Menu = () => {
 
   const filteredItems = items.filter(item => {
     const matchesCategory = activeCategory === 'All' || item.category.toLowerCase() === activeCategory.toLowerCase();
-    const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                          item.description.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      item.description.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
   });
 
   return (
-    <div id="menu" className="w-full pt-32 pb-20 px-4 sm:px-6 lg:px-8 border-t border-white/10">
-      <div className="max-w-7xl mx-auto">
-        <SectionHeading title="Our Menu" subtitle="Something delicious is waiting" className="mt-10 text-cafe-cream" />
+    <div id="menu" className="w-full py-12 px-4 sm:px-6 lg:px-8 border-t border-white/10 pointer-events-none">
+      <div className="max-w-7xl mx-auto pointer-events-auto">
+        <SectionHeading
+          title="Coffee Worth Watching."
+          subtitle="Freshly brewed. Carefully poured."
+          className="mt-10 text-cafe-cream drop-shadow-md"
+        />
 
         {/* Filters and Search */}
-        <div className="flex flex-col md:flex-row justify-between items-center mb-12 gap-6">
+        <div className="flex flex-col md:flex-row justify-between items-center mb-12 gap-6 mt-8">
           <div className="flex flex-wrap justify-center gap-2">
             {categories.map(cat => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-6 py-2 rounded-md text-sm font-medium transition-all duration-300 ${
-                  activeCategory === cat
+                className={`px-6 py-2 rounded-md text-sm font-medium transition-all duration-300 min-h-[44px] ${activeCategory === cat
                     ? 'bg-cafe-caramel text-white shadow-md'
-                    : 'bg-black/40 text-cafe-cream border border-white/20 hover:bg-black/60'
-                }`}
+                    : 'bg-black/30 text-cafe-cream border border-white/20 hover:bg-black/50'
+                  }`}
               >
                 {cat}
               </button>
             ))}
           </div>
-          
+
           <div className="w-full md:w-72">
             <input
               type="text"
@@ -193,20 +196,20 @@ const Menu = () => {
             No menu items found.
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {filteredItems.map((item, index) => (
               <motion.div
                 key={item._id}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: index * 0.05 }}
-                className={`bg-black/60 border border-white/10 rounded-md overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col ${!item.available ? 'opacity-60' : ''}`}
+                className={`bg-black/40 border border-white/10 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col ${!item.available ? 'opacity-60' : ''}`}
               >
                 {item.image && (
                   <div className="aspect-video overflow-hidden relative">
-                    <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                    <img src={item.image} alt={item.name} className="w-full h-full object-cover opacity-90" />
                     {!item.available && (
-                      <div className="absolute inset-0 bg-white/50 backdrop-blur-[2px] flex items-center justify-center">
+                      <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
                         <span className="bg-gray-800 text-white px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider">Currently Unavailable</span>
                       </div>
                     )}
