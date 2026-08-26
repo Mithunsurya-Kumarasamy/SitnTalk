@@ -10,7 +10,7 @@ const About = () => {
   };
 
   return (
-    <div className="w-full">
+    <div id="about" className="w-full pt-20">
       {/* Hero */}
       <section className="relative h-[60vh] w-full flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
@@ -39,13 +39,15 @@ const About = () => {
             transition={{ duration: 0.8 }}
             className="flex-1"
           >
-            <SectionHeading title="Our Story" className="!text-left !mb-8" />
-            <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-              sitNtalk started with a simple idea: that the best moments in life happen around a table, with good coffee in hand and great company by your side.
-            </p>
-            <p className="text-lg text-gray-700 leading-relaxed">
-              We wanted to create a space that felt like an extension of your own living room—a place where you could escape the rush of the city, settle into a comfortable chair, and let the hours pass by in meaningful conversation or quiet reflection.
-            </p>
+            <SectionHeading title="Our Story" className="!text-left !mb-8" subtitle="About Us" />
+            <div className="bg-black/60 p-8 rounded-md text-cafe-cream border border-white/10 shadow-xl">
+              <p className="text-lg mb-6 leading-relaxed">
+                sitNtalk started with a simple idea: that the best moments in life happen around a table, with good coffee in hand and great company by your side.
+              </p>
+              <p className="text-lg leading-relaxed">
+                We wanted to create a space that felt like an extension of your own living room—a place where you could escape the rush of the city, settle into a comfortable chair, and let the hours pass by in meaningful conversation or quiet reflection.
+              </p>
+            </div>
           </motion.div>
           <motion.div 
             initial={{ opacity: 0, scale: 0.95 }}
@@ -54,13 +56,15 @@ const About = () => {
             transition={{ duration: 0.8 }}
             className="flex-1"
           >
-            <img src={images.story} alt="Barista making coffee" className="w-full h-auto rounded-md shadow-xl" />
+            <div className="bg-black/60 p-2 rounded-md shadow-xl border border-white/20">
+              <img src={images.story} alt="Barista making coffee" className="w-full h-auto rounded-sm" />
+            </div>
           </motion.div>
         </div>
       </section>
 
       {/* Philosophy */}
-      <section className="py-24 bg-cafe-charcoal text-cafe-cream px-4 sm:px-6 lg:px-8">
+      <section className="py-24 bg-black/80 text-cafe-cream px-4 sm:px-6 lg:px-8 border-y border-white/10">
         <div className="max-w-4xl mx-auto text-center">
           <SectionHeading title="What We Believe" subtitle="Our Philosophy" className="text-cafe-cream" />
           <motion.div 
@@ -87,13 +91,15 @@ const About = () => {
             transition={{ duration: 0.8 }}
             className="flex-1"
           >
-            <SectionHeading title="Our Space" className="!text-left !mb-8" />
-            <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-              Every detail of sitNtalk has been thoughtfully designed to make you feel at ease. From the warm, ambient lighting to the carefully selected music, we've crafted an environment that encourages you to slow down.
-            </p>
-            <p className="text-lg text-gray-700 leading-relaxed">
-              Whether you need a quiet corner to focus on work or a large communal table to gather with friends, you'll find the perfect spot waiting for you.
-            </p>
+            <SectionHeading title="Our Space" className="!text-left !mb-8" subtitle="The Vibe" />
+            <div className="bg-black/60 p-8 rounded-md text-cafe-cream border border-white/10 shadow-xl">
+              <p className="text-lg mb-6 leading-relaxed">
+                Every detail of sitNtalk has been thoughtfully designed to make you feel at ease. From the warm, ambient lighting to the carefully selected music, we've crafted an environment that encourages you to slow down.
+              </p>
+              <p className="text-lg leading-relaxed">
+                Whether you need a quiet corner to focus on work or a large communal table to gather with friends, you'll find the perfect spot waiting for you.
+              </p>
+            </div>
           </motion.div>
           <motion.div 
             initial={{ opacity: 0, scale: 0.95 }}
@@ -102,7 +108,9 @@ const About = () => {
             transition={{ duration: 0.8 }}
             className="flex-1"
           >
-            <img src={images.space} alt="Cafe seating area" className="w-full h-auto rounded-md shadow-xl" />
+            <div className="bg-black/60 p-2 rounded-md shadow-xl border border-white/20">
+              <img src={images.space} alt="Cafe seating area" className="w-full h-auto rounded-sm" />
+            </div>
           </motion.div>
         </div>
       </section>

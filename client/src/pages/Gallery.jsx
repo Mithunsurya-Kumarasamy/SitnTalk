@@ -40,9 +40,9 @@ const Gallery = () => {
   };
 
   return (
-    <div className="pt-24 min-h-screen bg-cafe-cream px-4 sm:px-6 lg:px-8 pb-20">
+    <div id="gallery" className="w-full pt-32 pb-20 px-4 sm:px-6 lg:px-8 border-t border-white/10">
       <div className="max-w-7xl mx-auto">
-        <SectionHeading title="Visual Story" subtitle="A little look inside" className="mt-10" />
+        <SectionHeading title="Visual Story" subtitle="A little look inside" className="mt-10 text-cafe-cream" />
 
         {/* Filters */}
         <div className="flex flex-wrap justify-center gap-2 mb-12">
@@ -52,8 +52,8 @@ const Gallery = () => {
               onClick={() => setActiveCategory(cat)}
               className={`px-6 py-2 rounded-md text-sm font-medium transition-all duration-300 ${
                 activeCategory === cat
-                  ? 'bg-cafe-charcoal text-cafe-cream shadow-md'
-                  : 'bg-white text-cafe-charcoal border border-gray-200 hover:border-cafe-charcoal'
+                  ? 'bg-cafe-caramel text-white shadow-md'
+                  : 'bg-black/40 text-cafe-cream border border-white/20 hover:bg-black/60'
               }`}
             >
               {cat}

@@ -6,6 +6,99 @@ import api from '../services/api';
 
 const categories = ['All', 'Coffee', 'Coolers', 'Food', 'Desserts'];
 
+const fallbackMenu = [
+  {
+    _id: '1',
+    name: 'Classic Cappuccino',
+    category: 'Coffee',
+    price: 180,
+    description: 'Rich espresso, steamed milk, and a deep layer of foam.',
+    image: 'https://images.unsplash.com/photo-1534687941688-1b20fcbe4f04?q=80&w=800&auto=format&fit=crop',
+    available: true,
+    featured: true
+  },
+  {
+    _id: '2',
+    name: 'Caramel Macchiato',
+    category: 'Coffee',
+    price: 210,
+    description: 'Freshly steamed milk with vanilla-flavored syrup marked with espresso and caramel drizzle.',
+    image: 'https://images.unsplash.com/photo-1485808191679-5f86510681a2?q=80&w=800&auto=format&fit=crop',
+    available: true,
+    featured: true
+  },
+  {
+    _id: '3',
+    name: 'Cold Brew',
+    category: 'Coffee',
+    price: 190,
+    description: 'Steeped for 20 hours for a smooth, rich flavor.',
+    image: 'https://images.unsplash.com/photo-1517701550927-30cf0b6af758?q=80&w=800&auto=format&fit=crop',
+    available: true,
+    featured: false
+  },
+  {
+    _id: '4',
+    name: 'Iced Matcha Latte',
+    category: 'Coolers',
+    price: 220,
+    description: 'Premium matcha green tea served with milk over ice.',
+    image: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?q=80&w=800&auto=format&fit=crop',
+    available: true,
+    featured: true
+  },
+  {
+    _id: '5',
+    name: 'Peach Iced Tea',
+    category: 'Coolers',
+    price: 160,
+    description: 'Refreshing black tea infused with sweet peach flavor.',
+    image: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?q=80&w=800&auto=format&fit=crop',
+    available: true,
+    featured: false
+  },
+  {
+    _id: '6',
+    name: 'Avocado Toast',
+    category: 'Food',
+    price: 260,
+    description: 'Smashed avocado on sourdough with cherry tomatoes and seeds.',
+    image: 'https://images.unsplash.com/photo-1525385133512-2f3bdd039054?q=80&w=800&auto=format&fit=crop',
+    available: true,
+    featured: true
+  },
+  {
+    _id: '7',
+    name: 'Classic Club Sandwich',
+    category: 'Food',
+    price: 310,
+    description: 'Triple-decker sandwich with chicken, bacon, lettuce, and tomato.',
+    image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?q=80&w=800&auto=format&fit=crop',
+    available: true,
+    featured: false
+  },
+  {
+    _id: '8',
+    name: 'Chocolate Croissant',
+    category: 'Desserts',
+    price: 160,
+    description: 'Flaky pastry filled with rich dark chocolate.',
+    image: 'https://images.unsplash.com/photo-1623334044303-241021148842?q=80&w=800&auto=format&fit=crop',
+    available: true,
+    featured: true
+  },
+  {
+    _id: '9',
+    name: 'Tiramisu',
+    category: 'Desserts',
+    price: 290,
+    description: 'Classic Italian dessert with espresso-soaked ladyfingers and mascarpone cream.',
+    image: 'https://images.unsplash.com/photo-1571115177098-24ec42ed204d?q=80&w=800&auto=format&fit=crop',
+    available: true,
+    featured: true
+  }
+];
+
 const Menu = () => {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -19,7 +112,24 @@ const Menu = () => {
         setLoading(true);
         const { data } = await api.get('/menu');
         if (data.success) {
-          setItems(data.data);
+          if (data.data && data.data.length > 0) {
+            // Fix broken DB images
+            const fixedData = data.data.map(item => {
+              if (item.name === 'Classic Cappuccino') {
+                return { ...item, image: 'https://images.unsplash.com/photo-1534687941688-1b20fcbe4f04?q=80&w=800&auto=format&fit=crop' };
+              }
+              if (item.name === 'Cold Brew') {
+                return { ...item, image: 'https://images.unsplash.com/photo-1517701550927-30cf0b6af758?q=80&w=800&auto=format&fit=crop' };
+              }
+              if (item.name === 'Chocolate Croissant') {
+                return { ...item, image: 'https://images.unsplash.com/photo-1623334044303-241021148842?q=80&w=800&auto=format&fit=crop' };
+              }
+              return item;
+            });
+            setItems(fixedData);
+          } else {
+            setItems(fallbackMenu);
+          }
         }
       } catch (err) {
         setError('Unable to load the menu. Please try again.');
@@ -38,9 +148,9 @@ const Menu = () => {
   });
 
   return (
-    <div className="pt-24 min-h-screen bg-cafe-cream px-4 sm:px-6 lg:px-8 pb-20">
+    <div id="menu" className="w-full pt-32 pb-20 px-4 sm:px-6 lg:px-8 border-t border-white/10">
       <div className="max-w-7xl mx-auto">
-        <SectionHeading title="Our Menu" subtitle="Something delicious is waiting" className="mt-10" />
+        <SectionHeading title="Our Menu" subtitle="Something delicious is waiting" className="mt-10 text-cafe-cream" />
 
         {/* Filters and Search */}
         <div className="flex flex-col md:flex-row justify-between items-center mb-12 gap-6">
@@ -51,8 +161,8 @@ const Menu = () => {
                 onClick={() => setActiveCategory(cat)}
                 className={`px-6 py-2 rounded-md text-sm font-medium transition-all duration-300 ${
                   activeCategory === cat
-                    ? 'bg-cafe-charcoal text-cafe-cream shadow-md'
-                    : 'bg-white text-cafe-charcoal border border-gray-200 hover:border-cafe-charcoal'
+                    ? 'bg-cafe-caramel text-white shadow-md'
+                    : 'bg-black/40 text-cafe-cream border border-white/20 hover:bg-black/60'
                 }`}
               >
                 {cat}
@@ -66,7 +176,7 @@ const Menu = () => {
               placeholder="Search menu..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full px-4 py-2 rounded-md border border-gray-300 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel bg-white"
+              className="w-full px-4 py-2 rounded-md border border-white/20 focus:outline-none focus:border-cafe-caramel focus:ring-1 focus:ring-cafe-caramel bg-white/10 backdrop-blur-md text-cafe-cream placeholder-cafe-cream/50"
             />
           </div>
         </div>
@@ -90,7 +200,7 @@ const Menu = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: index * 0.05 }}
-                className={`bg-white rounded-md overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col ${!item.available ? 'opacity-60' : ''}`}
+                className={`bg-black/60 border border-white/10 rounded-md overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col ${!item.available ? 'opacity-60' : ''}`}
               >
                 {item.image && (
                   <div className="aspect-video overflow-hidden relative">
@@ -111,10 +221,10 @@ const Menu = () => {
                 <div className="p-6 flex-1 flex flex-col">
                   <p className="text-cafe-caramel text-xs font-semibold mb-2 uppercase tracking-wide">{item.category}</p>
                   <div className="flex justify-between items-start mb-3 gap-4">
-                    <h3 className="font-serif text-xl font-bold text-cafe-charcoal">{item.name}</h3>
-                    <span className="font-medium text-lg text-cafe-charcoal whitespace-nowrap">₹ {item.price || '—'}</span>
+                    <h3 className="font-serif text-xl font-bold text-cafe-cream">{item.name}</h3>
+                    <span className="font-medium text-lg text-cafe-cream whitespace-nowrap">₹ {item.price || '—'}</span>
                   </div>
-                  <p className="text-gray-600 text-sm flex-1">{item.description}</p>
+                  <p className="text-cafe-beige/70 text-sm flex-1">{item.description}</p>
                 </div>
               </motion.div>
             ))}
