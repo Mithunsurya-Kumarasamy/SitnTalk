@@ -12,6 +12,10 @@ import Gallery from './pages/Gallery';
 import Reservation from './pages/Reservation';
 import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import ForgotPassword from './pages/ForgotPassword';
+import ResetPassword from './pages/ResetPassword';
 import ProtectedRoute from './components/ProtectedRoute';
 import AdminLogin from './pages/admin/AdminLogin';
 import Dashboard from './pages/admin/Dashboard';
@@ -28,13 +32,17 @@ const App = () => {
             <Navbar />
             <main className="flex-grow">
               <Routes>
-                {/* Public Routes */}
+                {/* Main Single Page Experience */}
                 <Route path="/" element={<Home />} />
-                <Route path="/menu" element={<Menu />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/gallery" element={<Gallery />} />
+                
+                {/* Independent Flow Pages */}
                 <Route path="/reservation" element={<Reservation />} />
-                <Route path="/contact" element={<Contact />} />
+                
+                {/* Auth Routes */}
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+                <Route path="/forgot-password" element={<ForgotPassword />} />
+                <Route path="/reset-password/:token" element={<ResetPassword />} />
                 
                 {/* Admin Routes */}
                 <Route path="/admin/login" element={<AdminLogin />} />
