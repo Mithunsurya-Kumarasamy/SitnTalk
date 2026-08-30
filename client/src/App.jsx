@@ -4,6 +4,9 @@ import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import SmoothScroll from './components/SmoothScroll';
+import CustomCursor from './components/CustomCursor';
+import Preloader from './components/Preloader';
 
 import Home from './pages/Home';
 import Menu from './pages/Menu';
@@ -25,11 +28,14 @@ import MessageManagement from './pages/admin/MessageManagement';
 
 const App = () => {
   return (
-    <Router>
-      <AuthProvider>
-        <ToastProvider>
-          <div className="flex flex-col min-h-screen bg-cafe-cream">
-            <Navbar />
+    <SmoothScroll>
+      <Router>
+        <AuthProvider>
+          <ToastProvider>
+            <div className="flex flex-col min-h-screen bg-cafe-cream">
+              <Preloader />
+              <CustomCursor />
+              <Navbar />
             <main className="flex-grow">
               <Routes>
                 {/* Main Single Page Experience */}
@@ -63,7 +69,8 @@ const App = () => {
           </div>
         </ToastProvider>
       </AuthProvider>
-    </Router>
+      </Router>
+    </SmoothScroll>
   );
 };
 

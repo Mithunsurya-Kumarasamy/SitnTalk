@@ -4,12 +4,12 @@ import { Globe, MessageSquare, MapPin } from "lucide-react";
 
 const Footer = () => {
   return (
-    <footer className="relative bg-cafe-charcoal text-cafe-cream pt-24 pb-12 px-4 sm:px-6 lg:px-8 border-t border-white/10 z-10">
+    <footer className="relative bg-cafe-charcoal/80 backdrop-blur-md text-cafe-cream pt-24 pb-12 px-4 sm:px-6 lg:px-8 border-t border-white/10 z-10">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
         {/* Brand */}
         <div className="col-span-1 md:col-span-5 flex flex-col justify-center">
           <Link to="/" className="text-4xl md:text-5xl font-serif font-bold tracking-tight mb-4 inline-block text-white">
-            SITNTALK
+            SIT<span className="lowercase">n</span>TALK
           </Link>
           <p className="text-cafe-beige text-lg font-serif italic mb-8">
             Coffee. Conversations. Moments.
@@ -49,11 +49,11 @@ const Footer = () => {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs tracking-widest uppercase text-white/40 font-light">
-        <p className="mb-4 md:mb-0">
-          © 2026 SITNTALK. All rights reserved.
+      <div className="max-w-7xl mx-auto border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs tracking-widest text-white/40 font-light text-center md:text-left">
+        <p className="mb-6 md:mb-0 uppercase">
+          © 2026 SIT<span className="lowercase">n</span>TALK. All rights reserved.
         </p>
-        <div className="flex space-x-8">
+        <div className="flex flex-wrap justify-center gap-4 md:space-x-8 md:gap-0 uppercase">
           <Link to="/admin/login" className="hover:text-cafe-cream transition-colors">Admin Login</Link>
           <a href="#" className="hover:text-cafe-cream transition-colors">Privacy Policy</a>
           <a href="#" className="hover:text-cafe-cream transition-colors">Terms of Service</a>

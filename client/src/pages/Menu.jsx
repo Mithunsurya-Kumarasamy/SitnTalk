@@ -13,7 +13,7 @@ const fallbackMenu = [
     category: 'Coffee',
     price: 180,
     description: 'Rich espresso, steamed milk, and a deep layer of foam.',
-    image: 'https://images.unsplash.com/photo-1534687941688-1b20fcbe4f04?q=80&w=800&auto=format&fit=crop',
+    image: '/images/menu/menu_cappuccino_1788085282628.png',
     available: true,
     featured: true
   },
@@ -23,7 +23,7 @@ const fallbackMenu = [
     category: 'Coffee',
     price: 210,
     description: 'Freshly steamed milk with vanilla-flavored syrup marked with espresso and caramel drizzle.',
-    image: 'https://images.unsplash.com/photo-1485808191679-5f86510681a2?q=80&w=800&auto=format&fit=crop',
+    image: '/images/menu/menu_macchiato_1788085297586.png',
     available: true,
     featured: true
   },
@@ -33,7 +33,7 @@ const fallbackMenu = [
     category: 'Coffee',
     price: 190,
     description: 'Steeped for 20 hours for a smooth, rich flavor.',
-    image: 'https://images.unsplash.com/photo-1517701550927-30cf0b6af758?q=80&w=800&auto=format&fit=crop',
+    image: '/images/menu/menu_coldbrew_1788085311634.png',
     available: true,
     featured: false
   },
@@ -43,7 +43,7 @@ const fallbackMenu = [
     category: 'Coolers',
     price: 220,
     description: 'Premium matcha green tea served with milk over ice.',
-    image: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?q=80&w=800&auto=format&fit=crop',
+    image: '/images/menu/menu_matcha_1788085325512.png',
     available: true,
     featured: true
   },
@@ -53,7 +53,7 @@ const fallbackMenu = [
     category: 'Coolers',
     price: 160,
     description: 'Refreshing black tea infused with sweet peach flavor.',
-    image: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?q=80&w=800&auto=format&fit=crop',
+    image: '/images/menu/menu_peachtea_1788085342554.png',
     available: true,
     featured: false
   },
@@ -63,7 +63,7 @@ const fallbackMenu = [
     category: 'Food',
     price: 260,
     description: 'Smashed avocado on sourdough with cherry tomatoes and seeds.',
-    image: 'https://images.unsplash.com/photo-1525385133512-2f3bdd039054?q=80&w=800&auto=format&fit=crop',
+    image: '/images/menu/menu_avocadotoast_1788085357947.png',
     available: true,
     featured: true
   },
@@ -73,7 +73,7 @@ const fallbackMenu = [
     category: 'Food',
     price: 310,
     description: 'Triple-decker sandwich with chicken, bacon, lettuce, and tomato.',
-    image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?q=80&w=800&auto=format&fit=crop',
+    image: '/images/menu/menu_clubsandwich_1788085372182.png',
     available: true,
     featured: false
   },
@@ -83,7 +83,7 @@ const fallbackMenu = [
     category: 'Desserts',
     price: 160,
     description: 'Flaky pastry filled with rich dark chocolate.',
-    image: 'https://images.unsplash.com/photo-1623334044303-241021148842?q=80&w=800&auto=format&fit=crop',
+    image: '/images/menu/menu_croissant_1788085387417.png',
     available: true,
     featured: true
   },
@@ -93,7 +93,7 @@ const fallbackMenu = [
     category: 'Desserts',
     price: 290,
     description: 'Classic Italian dessert with espresso-soaked ladyfingers and mascarpone cream.',
-    image: 'https://images.unsplash.com/photo-1571115177098-24ec42ed204d?q=80&w=800&auto=format&fit=crop',
+    image: '/images/menu/menu_tiramisu_1788085403349.png',
     available: true,
     featured: true
   }
@@ -113,16 +113,11 @@ const Menu = () => {
         const { data } = await api.get('/menu');
         if (data.success) {
           if (data.data && data.data.length > 0) {
-            // Fix broken DB images
+            // Fix broken DB images by mapping from fallback menu
             const fixedData = data.data.map(item => {
-              if (item.name === 'Classic Cappuccino') {
-                return { ...item, image: 'https://images.unsplash.com/photo-1534687941688-1b20fcbe4f04?q=80&w=800&auto=format&fit=crop' };
-              }
-              if (item.name === 'Cold Brew') {
-                return { ...item, image: 'https://images.unsplash.com/photo-1517701550927-30cf0b6af758?q=80&w=800&auto=format&fit=crop' };
-              }
-              if (item.name === 'Chocolate Croissant') {
-                return { ...item, image: 'https://images.unsplash.com/photo-1623334044303-241021148842?q=80&w=800&auto=format&fit=crop' };
+              const fallbackItem = fallbackMenu.find(fallback => fallback.name === item.name);
+              if (fallbackItem) {
+                return { ...item, image: fallbackItem.image };
               }
               return item;
             });
