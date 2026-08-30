@@ -127,7 +127,8 @@ const Menu = () => {
           }
         }
       } catch (err) {
-        setError('Unable to load the menu. Please try again.');
+        console.warn('API fetch failed, falling back to local menu data.');
+        setItems(fallbackMenu);
       } finally {
         setLoading(false);
       }
