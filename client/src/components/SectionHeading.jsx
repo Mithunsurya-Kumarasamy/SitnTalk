@@ -1,4 +1,6 @@
 import React from 'react';
+import { motion } from 'framer-motion';
+import RevealText from './RevealText';
 
 const SectionHeading = ({ title, subtitle, className = '' }) => {
   return (
@@ -8,9 +10,12 @@ const SectionHeading = ({ title, subtitle, className = '' }) => {
           {subtitle}
         </p>
       )}
-      <h2 className="text-4xl md:text-5xl font-serif font-bold">
-        {title}
-      </h2>
+      <RevealText 
+        text={title} 
+        className="text-4xl md:text-5xl font-serif font-bold text-cafe-charcoal"
+        type="words"
+        staggerDuration={0.05}
+      />
     </div>
   );
 };

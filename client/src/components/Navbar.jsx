@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
 import { Menu, X, User } from 'lucide-react';
 import Button from './Button';
 import { useAuth } from '../context/AuthContext';
@@ -21,13 +21,35 @@ const Navbar = () => {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const { scrollY } = useScroll();
+  const [hidden, setHidden] = useState(false);
+
+  // Intelligently track scroll direction using Framer Motion
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const previous = scrollY.getPrevious();
+    
+    // Always show at the very top
+    if (latest <= 50) {
+      setIsScrolled(false);
+      setHidden(false);
+      return;
+    }
+    
+    setIsScrolled(true);
+    
+    // Calculate the difference in scroll
+    const diff = latest - previous;
+    
+    // Ignore micro-bounces (from Lenis smooth scroll inertia) by enforcing a minimum threshold
+    if (Math.abs(diff) > 4) {
+      // If scrolling down significantly, hide navbar. If scrolling up significantly, show it.
+      if (diff > 0 && latest > 150) {
+        setHidden(true);
+      } else {
+        setHidden(false);
+      }
+    }
+  });
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -69,19 +91,28 @@ const Navbar = () => {
   // Dynamic text color based on route and scroll
   const navTextColor = (isDarkTopPage && !isScrolled) ? 'text-cafe-cream' : 'text-cafe-charcoal';
   const logoColor = (isDarkTopPage && !isScrolled) ? 'text-cafe-cream' : 'text-cafe-charcoal';
-  const bgStyle = isScrolled ? 'bg-cafe-cream shadow-sm border-b border-gray-200' : 'bg-transparent border-b border-transparent';
 
   return (
     <>
-      <header
-        className={`fixed w-full top-0 z-50 transition-all duration-500 ${bgStyle} ${
-          isScrolled ? 'py-3' : 'py-6'
+      <motion.header
+        variants={{
+          visible: { y: 0 },
+          hidden: { y: "-150%" }
+        }}
+        animate={hidden ? "hidden" : "visible"}
+        transition={{ duration: 0.35, ease: "easeInOut" }}
+        className={`fixed w-full z-50 transition-all duration-500 ${
+          isScrolled ? 'top-4 px-4' : 'top-0 px-0'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+        <div className={`max-w-7xl mx-auto flex justify-between items-center transition-all duration-500 ${
+          isScrolled 
+            ? 'bg-cafe-cream/90 backdrop-blur-md shadow-lg border border-white/40 py-3 px-6 rounded-full' 
+            : 'bg-transparent border-transparent py-6 px-4 sm:px-6 lg:px-8 rounded-none'
+        }`}>
           {/* Logo */}
           <Link to="/" className={`text-2xl font-serif font-bold ${logoColor} z-50 transition-colors duration-500`}>
-            SITNTALK
+            SIT<span className="lowercase">n</span>TALK
           </Link>
 
           {/* Desktop Nav */}
@@ -139,7 +170,7 @@ const Navbar = () => {
             {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
           </button>
         </div>
-      </header>
+      </motion.header>
 
       {/* Mobile Menu */}
       <AnimatePresence>
